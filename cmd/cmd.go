@@ -4,30 +4,24 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/sermer07/esm/internal"
 	"github.com/spf13/cobra"
 )
 
-func main() {
-	rootCmd := &cobra.Command{
-		Use:   "app",
-		Short: "Пример CLI-приложения",
-		Run: func(cmd *cobra.Command, args []string) {
-			fmt.Println("Привет, мир!")
-		},
-	}
+var rootCmd = &cobra.Command{
+	Use:   "esm",
+	Short: "Easy Snippet Manager",
+	Long:  "Easy Snippet Manager https://github.com/sermer07/esm",
+	Run: func(cmd *cobra.Command, args []string) {
+		internal.Select()
+	},
+}
 
-	cmdGreet := &cobra.Command{
-		Use:   "greet",
-		Short: "Выводит приветственное сообщение",
-		Run: func(cmd *cobra.Command, args []string) {
-			fmt.Println("Привет, пользователь!")
-		},
-	}
-
-	rootCmd.AddCommand(cmdGreet)
+func Execute() {
+	rootCmd.AddCommand(add)
 
 	if err := rootCmd.Execute(); err != nil {
-		fmt.Println(err)
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
